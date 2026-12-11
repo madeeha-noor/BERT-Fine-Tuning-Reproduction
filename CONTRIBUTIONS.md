@@ -18,3 +18,4 @@ Roles to choose from: paper lead (architecture and reproduction), data lead (dat
 | 17/NOV/2026 | Qudsia Batool | SST-2 reproduction run (93.12% vs paper 93.5%) |
 | 29/NOV/2026 | Qudsia Batool | Overfitting study: label smoothing, regularisation, temperature scaling |
 | 07/DEC/2026 | Qudsia Batool | AG News label-smoothing ablation and error analysis |
+| Qudsia Batool | Data lead | BERT embeddings layer | Label smoothing 0.1 (AG News) | SST-2 DataLoader, overfitting study, AG News error analysis |
