@@ -1,8 +1,8 @@
 # BERT Fine-Tuning and Reproduction
 
-CS-320 Artificial Neural Networks & Deep Learning semester project (Fall 2026), NUST. Group G03. Paper P09: BERT.
+CS-320 Artificial Neural Networks & Deep Learning Semester Project (Fall 2026), NUST. Group G03. Paper P09: BERT.
 
-We rebuild the BERT paper in PyTorch, reproduce its SST-2 fine-tuning result at Colab scale, run the same model on a second dataset the paper did not use, and study it with one-factor-at-a-time ablations. We also write the core BERT encoder ourselves and check it against the HuggingFace implementation.
+This project reproduces BERT fine-tuning on SST-2, evaluates BERT on the AG News dataset, conducts ablation experiments, and implements core BERT components from scratch to compare their outputs with Hugging Face.
 
 ## Team
 
@@ -12,37 +12,84 @@ We rebuild the BERT paper in PyTorch, reproduce its SST-2 fine-tuning result at 
 
 ## Paper
 
-Devlin, J., Chang, M.-W., Lee, K., Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL. https://arxiv.org/abs/1810.04805
+Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL.
 
-## What this project does
+Paper: https://arxiv.org/abs/1810.04805
 
-1. Reproduce: BERT-base fine-tuned on SST-2 (paper reports 93.5%; we aim for about 92% on the validation set).
-2. New dataset: IMDB (and/or AG News) with a TF-IDF + Logistic Regression baseline.
-3. Ablations: learning rate, batch size, epochs, maximum length, [CLS] vs mean pooling, frozen layers.
-4. Beyond the lecture: our own BERT encoder, loaded with pretrained weights and matched to the library output.
-5. Gradio demo.
+## What This Project Does
 
-## Data
+1. **BERT Reproduction:** Fine-tunes BERT-base-uncased on the SST-2 sentiment classification dataset.
+2. **New Dataset:** Applies BERT to AG News for four-class news classification.
+3. **Ablation Study:** Examines learning rate, batch size, epochs, maximum sequence length, pooling strategy and frozen encoder layers.
+4. **From-Scratch Implementation:** Implements BERT embeddings and self-attention and compares them with Hugging Face.
+5. **Demo:** Provides a Gradio interface for text classification and attention visualisation.
 
-- SST-2 (GLUE). Socher et al. (2013); Wang et al. (2019). Licence: to be filled in.
-- IMDB. Maas et al. (2011). Licence: to be filled in.
+## Datasets and Licensing
 
-## Run the notebook
+- **SST-2:** Obtained through the GLUE benchmark (`nyu-mll/glue`). The GLUE dataset card directs users to the original licences of its component datasets. The specific SST-2 licence should therefore be checked against its original source.
+- **AG News:** Obtained through `fancyzhx/ag_news`. The original dataset description specifies research and non-commercial use. A standard SPDX licence identifier is not provided, so the original terms should be checked before redistribution.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/madeeha-noor/BERT-Fine-Tuning-Reproduction/blob/main/notebooks/bert_project.ipynb)
-
-Use a T4 GPU runtime. Install dependencies with `pip install -r requirements.txt`. Checkpoints are saved to Google Drive and are not stored in this repository.
-
-## Repository
-
-- `proposal/` project proposal
-- `notebooks/` Colab notebook (reproduction, new dataset, ablations, debugging)
-- `CONTRIBUTIONS.md` who did what
+Dataset sources:
+- https://huggingface.co/datasets/nyu-mll/glue
+- https://huggingface.co/datasets/fancyzhx/ag_news
 
 ## Results
 
-To be added as the milestones are completed.
+### SST-2 Reproduction
 
-## AI assistance
+| Evaluation | Accuracy |
+|---|---:|
+| Original BERT paper (GLUE test) | 93.50% |
+| Our BERT model (validation) | 93.12% |
+| Difference | 0.38 percentage points |
 
-An AI assistant was used for project planning and for the initial file templates. Implementation, experiments and analysis are done by the team.
+Our validation result is close to the paper's reported accuracy. However, the paper uses the official test set, whereas our evaluation uses the validation set.
+
+### AG News Classification
+
+| Model | Test Accuracy | Macro-F1 |
+|---|---:|---:|
+| TF-IDF + Logistic Regression | 92.05% | 0.9203 |
+| BERT-base-uncased | 94.46% | 0.9446 |
+
+### AG News Ablation Results
+
+| Experiment | Validation Accuracy |
+|---|---:|
+| Baseline | 94.83% |
+| A1 - Learning Rate | 94.74% |
+| A2 - Batch Size | 94.72% |
+| A3 - Epochs | 94.65% |
+| A4 - Maximum Length | 94.83% |
+| A5 - Mean Pooling | 94.73% |
+| A6 - Frozen Layers | 94.67% |
+
+All ablation results are obtained from the AG News validation set.
+
+## Repository Structure
+
+- `proposal/` - Project proposal.
+- `notebooks/` - Dataset preparation, BERT reproduction, ablations, error analysis and demo notebooks.
+- `figures/` - Architecture diagrams and experiment results.
+- `CONTRIBUTIONS.md` - Team contributions.
+- `requirements.txt` - Python dependencies.
+
+## Run the Project
+
+Open the AG News experiment notebook in Google Colab:
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/madeeha-noor/BERT-Fine-Tuning-Reproduction/blob/main/notebooks/05_M4_NewDataset_Ablations.ipynb)
+
+Use a T4 GPU runtime where available.
+
+Install the dependencies using:
+
+```bash
+pip install -r requirements.txt
+```
+
+Model checkpoints and experiment outputs are saved to Google Drive and are not included in the repository.
+
+## AI Assistance
+
+AI tools were used for project planning and initial file templates. The team implemented the models, conducted experiments and analysed the results.
