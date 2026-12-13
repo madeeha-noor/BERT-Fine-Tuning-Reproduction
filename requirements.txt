@@ -1,9 +1,12 @@
-torch
-transformers
-datasets
-scikit-learn
-pandas
-numpy
-matplotlib
-torchinfo
-gradio
+# Tested on Google Colab (T4 GPU runtime) and Python 3.12, December 2026.
+# transformers and gradio are pinned to the exact versions the demo was tested with.
+# torch comes preinstalled on Colab, so it is given as a lower bound (a pin could clash with the Colab CUDA build).
+torch>=2.2
+transformers==5.27.1
+gradio==6.33.0
+datasets>=2.19
+scikit-learn>=1.4
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+torchinfo>=1.8
