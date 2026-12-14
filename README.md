@@ -27,10 +27,10 @@ Paper: https://arxiv.org/abs/1810.04805
 ## Live Demo (Presentation)
 - Gradio Live Link: [Open Gradio Demo](https://b0a1f9b2a4974f07ee.gradio.live/) (active during Colab session)
 
-  - Demo Results & Internals (`figures/m5_demo_results/`):
-  - [Sci/Tech Prediction](figures/m5_demo_results/m5_prediction_scitech.png)
-  - [Token Importance & Layer/Head View](figures/m5_demo_results/m5_prediction_scitech%20Where%20does%20the%20model%20look%20with%20same%20layer%20and%20head%20points.png)
-  - [Attention Heatmap](figures/m5_demo_results/m5_prediction_scitech_%20Attention%20heatmap.png)
+- Demo Results & Internals (`figures/m5_demo_results/`):
+  - [Sci/Tech Prediction](figures/m5_demo_results/m5_prediction_scitech.png.png)
+  - [Token Importance & Layer/Head View](figures/m5_demo_results/m5_prediction_scitech%20Where%20does%20the%20model%20look%20with%20same%20layer%20and%20head%20points.png.png)
+  - [Attention Heatmap](figures/m5_demo_results/m5_prediction_scitech_%20Attention%20heatmap.png.png)
     
 ## Datasets and Licensing
 
