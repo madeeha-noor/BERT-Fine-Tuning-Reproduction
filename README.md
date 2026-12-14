@@ -25,8 +25,8 @@ Paper: https://arxiv.org/abs/1810.04805
 5. **Demo:** Provides a Gradio interface for text classification and attention visualisation.
 
 ## Live Demo (Presentation)
-- Gradio Live Link: `https://b0a1f9b2a4974f07ee.gradio.live/` (active during Colab session)
-
+- Gradio Live Link: [Open Gradio Demo](https://b0a1f9b2a4974f07ee.gradio.live/) (active during Colab session)
+  
 ## Datasets and Licensing
 
 - **SST-2:** Obtained through the GLUE benchmark (`nyu-mll/glue`). The GLUE dataset card directs users to the original licences of its component datasets. The specific SST-2 licence should therefore be checked against its original source.
