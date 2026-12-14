@@ -28,9 +28,9 @@ Paper: https://arxiv.org/abs/1810.04805
 - Gradio Live Link: [Open Gradio Demo](https://b0a1f9b2a4974f07ee.gradio.live/) (active during Colab session)
 
 - Demo Results & Internals (`figures/m5_demo_results/`):
-  - [Sci/Tech Prediction](figures/m5_demo_results/m5_prediction_scitech.png.png)
-  - [Token Importance & Layer/Head View](figures/m5_demo_results/m5_prediction_scitech%20Where%20does%20the%20model%20look%20with%20same%20layer%20and%20head%20points.png.png)
-  - [Attention Heatmap](figures/m5_demo_results/m5_prediction_scitech_%20Attention%20heatmap.png.png)
+  - [Sci/Tech Prediction](figures/m5_demo_results/m5_prediction_scitech.png.png) — Classifies the sample text (`23` tokens) as **Sci/Tech** with **99.3%** confidence (`Business` 0.6%, `World` 0.1%, `Sports` <0.1%), alongside AG News fine-tuning details (`94.46%` accuracy / `0.9446` macro-F1 vs. `92.05%` TF-IDF + logistic regression baseline).
+  - [Token Importance (Gradient × Input)](figures/m5_demo_results/m5_prediction_scitech%20Where%20does%20the%20model%20look%20with%20same%20layer%20and%20head%20points.png.png) — Shows `Gradient x input` word highlights and relative importance scores (with `Layer 8`, `Head 8` selected), ranking **processors** (`1.0`), **researchers**, **chip**, **source**, and **doubles** highest for the `Sci/Tech` prediction.
+  - [Attention Heatmap (Layer 11, Head 11)](figures/m5_demo_results/m5_prediction_scitech_%20Attention%20heatmap.png.png) — Visualises query-to-key attention weights at **Layer 11, Head 11**, highlighting strong token links (such as `doubles`, `and`, and `processors`) and noting why comparing multiple attribution views is more reliable than relying on one alone.
     
 ## Datasets and Licensing
 
